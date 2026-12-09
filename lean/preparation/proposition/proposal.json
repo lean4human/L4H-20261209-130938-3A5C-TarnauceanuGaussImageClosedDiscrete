@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For a finite group $G$, set\n\n$$\nf(G)=\\frac{1}{|G|}\\sum_{H\\le G}|\\operatorname{Aut}(H)|.\n$$",
+      "id": "gauss-value",
+      "lean_fragment": "noncomputable def tarnauceanuGaussValue (G : Type) [Group G] : ℝ :=\n  (∑ᶠ H : Subgroup G, (Nat.card (MulAut H) : ℝ)) / (Nat.card G : ℝ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The sum runs over every actual subgroup $H\\le G$, including the trivial subgroup and $G$ itself. $\\operatorname{Aut}(H)$ is the full automorphism group of $H$.",
+      "id": "subgroup-index",
+      "lean_fragment": "(∑ᶠ H : Subgroup G, (Nat.card (MulAut H) : ℝ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $I=\\{f(G):G\\text{ is a finite group}\\}\\subseteq [1,\\infty)$.",
+      "id": "image-membership",
+      "lean_fragment": "def tarnauceanuGaussImage : Set (Set.Ici (1 : ℝ)) :=\n  {x | ∃ (G : Type) (groupG : Group G),\n    Finite G ∧ @tarnauceanuGaussValue G groupG = x.val}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is $I$ both closed in $[1,\\infty)$",
+      "id": "relative-closedness",
+      "lean_fragment": "IsClosed tarnauceanuGaussImage ∧ DiscreteTopology tarnauceanuGaussImage",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "and discrete with its induced topology?",
+      "id": "induced-discreteness",
+      "lean_fragment": "∧ DiscreteTopology tarnauceanuGaussImage",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-848ed791bdeeefb21c618434f109d43fdbf53915",
+  "reading": {
+    "en": {
+      "contribution": "The frozen target formalizes the parenthetical question of Remark 3.4 as the conjunction of relative closedness and discreteness in the induced topology.",
+      "credit": "Marius Tărnăuceanu posed the question in arXiv:2611.34371v1. The TrureTuring contributors supply a formal refutation of the conjunction at the cited revision.",
+      "motivation": "The paper establishes gaps near the bottom of the image of the Gauss invariant. Remark 3.4 asks whether the full set of attained values is closed and discrete in the real half-line.",
+      "statement": "For a finite group $G$, set\n\n$$\nf(G)=\\frac{1}{|G|}\\sum_{H\\le G}|\\operatorname{Aut}(H)|.\n$$\n\nLet $I=\\{f(G):G\\text{ is a finite group}\\}\\subseteq [1,\\infty)$. Is $I$ both closed in $[1,\\infty)$ and discrete with its induced topology?",
+      "title": "Is Tărnăuceanu’s Gauss image closed and discrete?"
+    },
+    "zh": {
+      "contribution": "冻结目标把注 3.4 括号内的判定问写成相对闭性与诱导拓扑下离散性的合取。",
+      "credit": "Marius Tărnăuceanu 在 arXiv:2611.34371v1 提出此问。TrureTuring 贡献者在所引固定提交中形式化否证了该合取。",
+      "motivation": "论文给出了 Gauss 指标值域在低端的若干空隙。注 3.4 进一步询问整个值域在实半直线上是否闭且离散。",
+      "statement": "对有限群 $G$，定义\n\n$$\nf(G)=\\frac{1}{|G|}\\sum_{H\\le G}|\\operatorname{Aut}(H)|.\n$$\n\n令 $I=\\{f(G):G\\text{ 为有限群}\\}\\subseteq [1,\\infty)$。问 $I$ 是否在 $[1,\\infty)$ 中为闭集，且在诱导拓扑下为离散空间？",
+      "title": "Tărnăuceanu 的 Gauss 指标值域是否闭且离散？"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-130938-3A5C-TarnauceanuGaussImageClosedDiscrete",
+  "review_scope": {
+    "boundary_cases": "The subgroup sum includes the trivial subgroup and the whole group, which coincide for a group of order one. The endpoint 1 belongs to the ambient half-line and is attained by cyclic groups.",
+    "correspondence": {
+      "conclusion": "The target is the positive conjunction of closedness in the ambient half-line and discreteness in the topology induced on the image.",
+      "correspondence": "The real-valued finite sum is identical to the source formula. Membership equates the value of a finite group with the real coordinate of a point of Set.Ici 1. The two topological predicates apply to this same image.",
+      "definitions": "The invariant is the sum of the orders of the full automorphism groups of all actual subgroups, divided by the order of the finite group.",
+      "hypotheses": "The image uses all finite groups with no restriction on order or group structure. Its ambient space is the real half-line starting at 1.",
+      "reviewer": "site-review-vafTApAD9anX4pV0MuzLX1h196RQ_4WQTkpobXml-lQ",
+      "scope": "This target covers the parenthetical decision question in Remark 3.4. The first part of the sentence separately asks for a complete description of the accumulation points.",
+      "source_statement": "The final parenthesis of Remark 3.4 on page 10 asks whether Im(f) is closed and discrete in [1, ∞). Section 1 on page 1 defines f on finite groups."
+    },
+    "dependencies": "The target imports Mathlib and uses Subgroup, MulAut, Nat.card, finsum and subtype topology. Section 1 supplies the range bound f(G) ≥ 1. The fixed TrureTuring result is cited for the disproof.",
+    "domains": "The group carrier ranges over Type with explicit Group and Finite witnesses. Every finite group has a representative at that universe level and multiplicative isomorphisms preserve the value. The ambient topology is inherited from ℝ.",
+    "nonvacuity": "The trivial group witnesses the image point 1. The source also gives values of noncyclic groups, including 5/2 for C₂ × C₂ and 11/4 for C₄ × C₂ in Table 1.",
+    "preparer": "site-publication-848ed791bdeeefb21c618434f109d43fdbf53915",
+    "reviewer": "site-review-vafTApAD9anX4pV0MuzLX1h196RQ_4WQTkpobXml-lQ",
+    "source_sha256": "644eb403d804d6ee5df5008cc39d9922048ab8d2e1eeb2b7fa1f5128e8ab147f",
+    "target_digest": "6d070a397f528304b6a9878152e88cd843bbd1030d865837324dc621f78c8aa0"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Marius Tărnăuceanu"
+    ],
+    "locator": "§3, Remark 3.4, p. 10, parenthetical question in the final sentence.",
+    "path": "README.md",
+    "prior_credit": "Tărnăuceanu posed the question in Remark 3.4. His Theorem 3.3 gives the gap between 2 and 5/2, and Table 1 lists representative small values. The TrureTuring contributors give the full negative answer to the parenthetical question through the exact values on cyclic products and their convergence.",
+    "revision": "848ed791bdeeefb21c618434f109d43fdbf53915",
+    "sha256": "644eb403d804d6ee5df5008cc39d9922048ab8d2e1eeb2b7fa1f5128e8ab147f"
+  },
+  "source_digest": "644eb403d804d6ee5df5008cc39d9922048ab8d2e1eeb2b7fa1f5128e8ab147f",
+  "sources": {
+    "README.md": {
+      "sha256": "644eb403d804d6ee5df5008cc39d9922048ab8d2e1eeb2b7fa1f5128e8ab147f"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- Tărnăuceanu's invariant, summed over the actual subgroups of a finite group. -/\nnoncomputable def tarnauceanuGaussValue (G : Type) [Group G] : ℝ :=\n  (∑ᶠ H : Subgroup G, (Nat.card (MulAut H) : ℝ)) / (Nat.card G : ℝ)\n\n/-- The image over finite groups, considered in the real subspace `[1, ∞)`. -/\ndef tarnauceanuGaussImage : Set (Set.Ici (1 : ℝ)) :=\n  {x | ∃ (G : Type) (groupG : Group G),\n    Finite G ∧ @tarnauceanuGaussValue G groupG = x.val}\n\n/-- Tărnăuceanu, Remark 3.4. Is the Gauss image closed and discrete? -/\ndef wishpool_target_prop : Prop :=\n  IsClosed tarnauceanuGaussImage ∧ DiscreteTopology tarnauceanuGaussImage\n",
+    "state": "preparing",
+    "target_digest": "6d070a397f528304b6a9878152e88cd843bbd1030d865837324dc621f78c8aa0"
+  },
+  "target_id": "proposition"
+}
