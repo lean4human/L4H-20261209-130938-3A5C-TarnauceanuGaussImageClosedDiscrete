@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "For the group of order one the numerator has one term of value one, and the denominator is also one.",
+      "clause": "gauss-value",
+      "conclusion": "For each admitted group the Lean value is precisely S(G)/|G| from the definition on page 1.",
+      "definitions": "The finsum adds the real casts of the automorphism-group orders and divides the total by the real cast of the order of G.",
+      "dependencies": "The formula uses Mathlib cardinalities and finitely supported sums. For finite G, the subgroups are indexed by a finite type.",
+      "hypotheses": "The group structure provides a nonempty carrier, and finiteness from the image definition makes its order positive and the sum finite.",
+      "nonvacuity": "Every finite group yields a well-defined value. In particular the trivial group yields 1.",
+      "quantifiers": "The formula applies to each finite group G, and its sum ranges over every H with H ≤ G.",
+      "scope_and_credit": "Section 1 defines the invariant used in Remark 3.4 and credits the 2023 work of Fasolă and Tărnăuceanu for its introduction.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both the bottom and top subgroups contribute. When G is trivial they are a single index.",
+      "clause": "subgroup-index",
+      "conclusion": "The summand is the order of the full automorphism group at each index H, as specified by the sum on page 1.",
+      "definitions": "Subgroup G indexes actual subgroups. MulAut H is the group of all multiplicative self-equivalences of H with its inherited group structure.",
+      "dependencies": "The subgroup type and its induced group structure, MulAut and Nat.card are provided by Mathlib.",
+      "hypotheses": "A subgroup inherits a group structure from G. Finiteness of the ambient group makes each subgroup and its automorphism group finite.",
+      "nonvacuity": "Even for the trivial group there is a subgroup in the sum and its identity automorphism contributes one.",
+      "quantifiers": "Every element of Subgroup G contributes once, including distinct subgroups that happen to be isomorphic.",
+      "scope_and_credit": "The sum over H ≤ G in Section 1 fixes this indexing. Equation (1) gives a rewrite that accounts for the cyclic terms separately.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Set.Ici includes 1, and cyclic groups attain 1. The half-line contains all finite-group values by the source lower bound.",
+      "clause": "image-membership",
+      "conclusion": "A point is in the image exactly when its real coordinate is attained by a finite group.",
+      "definitions": "The Lean ambient type is Set.Ici (1 : ℝ), and x.val is its real coordinate. The existential predicate describes exactly the attained values.",
+      "dependencies": "Finite groups have representatives in Type, and isomorphisms preserve group order, the subgroup indexing and each automorphism count. The fixed module records this universe reduction in gauss_mem_image.",
+      "hypotheses": "The group witness may have any finite order and any group structure. Section 1 gives f(G) ≥ 1 for this entire domain.",
+      "nonvacuity": "A cyclic finite group witnesses membership at 1, and the noncyclic groups in Table 1 give further points.",
+      "quantifiers": "For each real point x of the half-line, membership means there exists a carrier, group structure and finiteness witness whose invariant equals x.val.",
+      "scope_and_credit": "The image in Remark 3.4 is taken over the finite-group domain of the invariant introduced in Section 1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Neighborhoods at the endpoint 1 are relative to the half-line. Limit points in that space are the ones considered for closedness.",
+      "clause": "relative-closedness",
+      "conclusion": "The first conjunct asserts exactly the closedness in [1, ∞) asked for by the parenthetical question.",
+      "definitions": "IsClosed applies to tarnauceanuGaussImage as a subset of the subtype Set.Ici (1 : ℝ) with its inherited real topology.",
+      "dependencies": "Mathlib supplies the subtype topology and IsClosed. Neither the lower gaps in the paper nor the upper range of the sample table enters the predicate.",
+      "hypotheses": "The ambient space consists of the reals at least 1, and the same image appears in both parts of the conjunction.",
+      "nonvacuity": "The image contains 1 and other attained values. In the topological argument, closedness would require the limit of the sequence of attained values to lie in the image.",
+      "quantifiers": "Relative closedness applies to the entire image and requires its complement to be open in the ambient half-line.",
+      "scope_and_credit": "Tărnăuceanu asks about simultaneous closedness and discreteness. The cited TrureTuring theorem refutes the simultaneous assertion, leaving closedness alone outside that theorem.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The induced topology tests isolation even at endpoints, and limits in the half-line can test isolation when they belong to the image.",
+      "clause": "induced-discreteness",
+      "conclusion": "The second conjunct asserts discreteness of the same image that occurs in the closedness conjunct, giving the positive proposition asked about in Remark 3.4.",
+      "definitions": "DiscreteTopology is applied to the image as a subtype, inheriting its topology from the ambient half-line.",
+      "dependencies": "The Mathlib subtype topology determines discreteness for the image. The proof cites the fixed upstream refutation of the conjunction.",
+      "hypotheses": "The points under consideration are exactly the attained values, each with the induced topology from Set.Ici (1 : ℝ).",
+      "nonvacuity": "The image has several points by Table 1, including the value 3. The registered family supplies other image points converging to 3.",
+      "quantifiers": "Discreteness requires that every point of the image have an open singleton in the topology on the image.",
+      "scope_and_credit": "The classification of all accumulation points is the other question in the final sentence. Tărnăuceanu posed both questions, and the fixed proof addresses the parenthetical conjunction.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "a4a5eae386d81c2122d851f9379e804f4fdd782b2cc9884ef0bb44fd29f22d54",
+  "repository": "lean4human/L4H-20261209-130938-3A5C-TarnauceanuGaussImageClosedDiscrete",
+  "reviewer_operation": "site-review-vafTApAD9anX4pV0MuzLX1h196RQ_4WQTkpobXml-lQ",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Section 1 on page 1 defines the finite-group invariant and records its lower bound 1. The audit covers the order in the denominator, every actual subgroup and its full automorphism group, the image over all finite groups and the relative topology of the half-line. Separate clauses check closedness in that ambient space and discreteness of the image with the topology it inherits. Their positive conjunction is the entire parenthetical question in Remark 3.4 on page 10. The preceding clause of that sentence asks for a complete determination of the accumulation points as a separate question.",
+  "source_digest": "644eb403d804d6ee5df5008cc39d9922048ab8d2e1eeb2b7fa1f5128e8ab147f",
+  "target_id": "proposition"
+}
