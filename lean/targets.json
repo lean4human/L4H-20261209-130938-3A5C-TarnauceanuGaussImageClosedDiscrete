@@ -24,6 +24,30 @@
           "value": "此题询问该有限群指标的实际取值是否在实半直线上构成闭离散集。最小几个取值之间存在空隙，其他位置仍可能出现聚点。"
         }
       },
+      "review": {
+        "boundary_cases": "The subgroup sum includes the trivial subgroup and the whole group, which coincide for a group of order one. The endpoint 1 belongs to the ambient half-line and is attained by cyclic groups.",
+        "correspondence": {
+          "conclusion": "The target is the positive conjunction of closedness in the ambient half-line and discreteness in the topology induced on the image.",
+          "correspondence": "The real-valued finite sum is identical to the source formula. Membership equates the value of a finite group with the real coordinate of a point of Set.Ici 1. The two topological predicates apply to this same image.",
+          "definitions": "The invariant is the sum of the orders of the full automorphism groups of all actual subgroups, divided by the order of the finite group.",
+          "hypotheses": "The image uses all finite groups with no restriction on order or group structure. Its ambient space is the real half-line starting at 1.",
+          "reviewer": "site-review-vafTApAD9anX4pV0MuzLX1h196RQ_4WQTkpobXml-lQ",
+          "scope": "This target covers the parenthetical decision question in Remark 3.4. The first part of the sentence separately asks for a complete description of the accumulation points.",
+          "source_statement": "The final parenthesis of Remark 3.4 on page 10 asks whether Im(f) is closed and discrete in [1, ∞). Section 1 on page 1 defines f on finite groups."
+        },
+        "dependencies": "The target imports Mathlib and uses Subgroup, MulAut, Nat.card, finsum and subtype topology. Section 1 supplies the range bound f(G) ≥ 1. The fixed TrureTuring result is cited for the disproof.",
+        "domains": "The group carrier ranges over Type with explicit Group and Finite witnesses. Every finite group has a representative at that universe level and multiplicative isomorphisms preserve the value. The ambient topology is inherited from ℝ.",
+        "evidence": {
+          "audit_sha256": "77a930ba2ffebfde95c71c0a0b659b0d2a804a8ff9b6bae0ab7035026b4e41c6",
+          "owner_pull_request": 1,
+          "proposal_sha256": "a4a5eae386d81c2122d851f9379e804f4fdd782b2cc9884ef0bb44fd29f22d54"
+        },
+        "nonvacuity": "The trivial group witnesses the image point 1. The source also gives values of noncyclic groups, including 5/2 for C₂ × C₂ and 11/4 for C₄ × C₂ in Table 1.",
+        "preparer": "site-publication-848ed791bdeeefb21c618434f109d43fdbf53915",
+        "reviewer": "site-review-vafTApAD9anX4pV0MuzLX1h196RQ_4WQTkpobXml-lQ",
+        "source_sha256": "644eb403d804d6ee5df5008cc39d9922048ab8d2e1eeb2b7fa1f5128e8ab147f",
+        "target_digest": "6d070a397f528304b6a9878152e88cd843bbd1030d865837324dc621f78c8aa0"
+      },
       "source": {
         "authors": [
           "Marius Tărnăuceanu"
@@ -34,7 +58,7 @@
         "revision": "848ed791bdeeefb21c618434f109d43fdbf53915",
         "sha256": "644eb403d804d6ee5df5008cc39d9922048ab8d2e1eeb2b7fa1f5128e8ab147f"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "6d070a397f528304b6a9878152e88cd843bbd1030d865837324dc621f78c8aa0"
     }
   }
