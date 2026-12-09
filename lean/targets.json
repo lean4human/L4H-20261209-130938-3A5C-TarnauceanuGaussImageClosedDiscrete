@@ -9,5 +9,33 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-130938-3A5C-TarnauceanuGaussImageClosedDiscrete",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For a finite group $G$, set\n\n$$\nf(G)=\\frac{1}{|G|}\\sum_{H\\le G}|\\operatorname{Aut}(H)|.\n$$\n\nLet $I=\\{f(G):G\\text{ is a finite group}\\}\\subseteq [1,\\infty)$. Is $I$ both closed in $[1,\\infty)$ and discrete with its induced topology?",
+          "title": "Is Tărnăuceanu’s Gauss image closed and discrete?",
+          "value": "The question asks whether the exact values attained by this finite-group invariant form a closed discrete subset of the real half-line. Gaps near the smallest values leave open the possibility of accumulation elsewhere."
+        },
+        "zh": {
+          "statement": "对有限群 $G$，定义\n\n$$\nf(G)=\\frac{1}{|G|}\\sum_{H\\le G}|\\operatorname{Aut}(H)|.\n$$\n\n令 $I=\\{f(G):G\\text{ 为有限群}\\}\\subseteq [1,\\infty)$。问 $I$ 是否在 $[1,\\infty)$ 中为闭集，且在诱导拓扑下为离散空间？",
+          "title": "Tărnăuceanu 的 Gauss 指标值域是否闭且离散？",
+          "value": "此题询问该有限群指标的实际取值是否在实半直线上构成闭离散集。最小几个取值之间存在空隙，其他位置仍可能出现聚点。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Marius Tărnăuceanu"
+        ],
+        "locator": "§3, Remark 3.4, p. 10, parenthetical question in the final sentence.",
+        "path": "README.md",
+        "prior_credit": "Tărnăuceanu posed the question in Remark 3.4. His Theorem 3.3 gives the gap between 2 and 5/2, and Table 1 lists representative small values. The TrureTuring contributors give the full negative answer to the parenthetical question through the exact values on cyclic products and their convergence.",
+        "revision": "848ed791bdeeefb21c618434f109d43fdbf53915",
+        "sha256": "644eb403d804d6ee5df5008cc39d9922048ab8d2e1eeb2b7fa1f5128e8ab147f"
+      },
+      "state": "preparing",
+      "target_digest": "6d070a397f528304b6a9878152e88cd843bbd1030d865837324dc621f78c8aa0"
+    }
+  }
 }
